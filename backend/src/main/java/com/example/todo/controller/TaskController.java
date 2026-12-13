@@ -18,7 +18,11 @@ import com.example.todo.service.TaskService;
 
 @RestController
 @RequestMapping("/api/tasks")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://taskflow-frontend-u4sj.onrender.com"
+})
+
 public class TaskController {
 
     private final TaskService taskService;
