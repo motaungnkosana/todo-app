@@ -14,6 +14,7 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [editingTask, setEditingTask] = useState(null);
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     useEffect(() => {
         fetchTasks();
@@ -110,14 +111,16 @@ function App() {
             <Sidebar
                 activeView={filter}
                 onViewChange={setFilter}
+                isOpen={sidebarOpen}
+                onClose={() => setSidebarOpen(false)}
             />
 
             <div className="min-w-0 flex-1">
-                <Header />
+                <Header onMenuClick={() => setSidebarOpen(true)} />
 
-                <main className="mx-auto max-w-7xl space-y-8 p-6 lg:p-10">
+                <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6 lg:p-10">
                     <section>
-                        <h2 className="text-2xl font-bold text-slate-900">
+                        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
                             Dashboard
                         </h2>
                         <p className="mt-1 text-sm text-slate-500">
@@ -125,7 +128,7 @@ function App() {
                         </p>
                     </section>
 
-                    <section className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <StatCard
                             title="Total Tasks"
                             value={tasks.length}
@@ -182,14 +185,14 @@ function StatCard({ title, value, color }) {
     const colors = {
         indigo: "bg-indigo-50 text-indigo-600",
         amber: "bg-amber-50 text-amber-600",
-        emerald: "bg-emerald-50 text-emerald-600"
+        emerald: "bg-emerald-50 text-emerald-600",
     };
 
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <p className="text-sm font-medium text-slate-500">{title}</p>
-            <h3 className="mt-3 text-3xl font-bold text-slate-900">{value}</h3>
-            <span className={`mt-3 inline-block rounded-lg px-3 py-1 text-xs font-semibold ${colors[color]}`}>
+            <h3 className="mt-2 text-3xl font-bold text-slate-900 sm:mt-3">{value}</h3>
+            <span className={`mt-2 inline-block rounded-lg px-3 py-1 text-xs font-semibold sm:mt-3 ${colors[color]}`}>
                 Current overview
             </span>
         </div>
