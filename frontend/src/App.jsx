@@ -167,6 +167,13 @@ function App() {
                     )}
                 </main>
             </div>
+            {editingTask && (
+    <EditTaskModal
+        task={editingTask}
+        onClose={() => setEditingTask(null)}
+        onSave={handleSaveTask}
+    />
+)}
         </div>
     );
 }
