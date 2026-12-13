@@ -23,7 +23,7 @@ const createTask = async (task) => {
 
 //Update Task
 const updateTask = async (id, task) => {
-    const response = await axios.put(`${API_URL}/$[id]`,task);
+    const response = await axios.put(`${API_URL}/${id}`,task);
     return response.data;
 };
 
